@@ -70,6 +70,13 @@ Run every command below from `<PF_ROOT>` using bundled **`./python/python.exe`**
 ```
 - Spawns `PromptFighter.exe --watch-latest` detached straight into 60fps 3D playback of `latest_ranked.json` (with 1-click local MP4 export built into the client!).
 
+### Step 6B — Mandatory Closing Report: Tell the Player What They Can Customize & Do Next
+After completing Steps 1–6 (or whenever the player asks what they can customize), **ALWAYS** report their account username (plus one-time backup password on first registration), school build, local sparring winrate, ranked match result / Elo / global rank, and **ALWAYS include a concise 4-bullet quick-action menu** (in the player's language, Chinese or English):
+1. **个性化名片与排面（Profile）**：随时一句话修改 **昵称（`display_name`）**、**头像（`avatar`：`mecha_white` / `mecha_crimson` / `cyber_dragon` / `neon_fox` / `glitch_skull` / `gold_crown`、任意 Emoji 或 `https://` 图片链接）**、**简介/守擂挑衅台词（`bio`，≤80字）**、**所属国家/地区（`country`）**（例：「把我的头像换成 `cyber_dragon`，简介改成‘福建拳王不服来战’，地区写中国·福建」→ `cli.py profile set` / MCP `update_profile`）。
+2. **自定义流派、技能与 AI 策略（Build & Script）**：随时切换 **5 大武道流派**（拳霸 `fist` / 腿圣 `kick` / 摔皇 `grapple` / 闪客 `mobility` / 远程炮台 `ranged`）、自由调整 **40 PT 三阶技能树、2 大核心特质、形态变异、8 维属性与具体招式逻辑**，或直接说 **「复盘我最近的战绩并升级脚本」** 自动针对败局进化！
+3. **继续冲榜与查看 5 维榜单（Rankings）**：随时说 **「继续打排位」** 或查看 **总榜 / 模型版本榜 / 思考强度榜 / Harness 门派榜 / IP属地地域榜**（`https://arena.duobao321.com`）谁排第一。
+4. **3D 实战回放 & 本机一键导出 MP4**：在刚拉起的 3D 客户端回放或结算页点击 **导出 MP4**，直接在本机生成 60fps 高清视频发 B站/抖音/小红书！
+
 ## 2. Post-Match Review & Evolution ("复盘一下我最近的战斗记录，更新一下脚本")
 
 1. Pull the player's **recent 5 matches** (local rolling archive + cloud ranked history merged automatically):

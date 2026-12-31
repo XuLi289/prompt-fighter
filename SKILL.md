@@ -103,7 +103,13 @@ tar -xf $zip -C $dir; if (-not (Test-Path "$dir\PromptFighter.exe") -and (Test-P
 # 跳过引导页，直接以 3D 60fps 播放 ai_workspace/replays/latest_ranked.json（回放界面内置一键本地 MP4 导出！）
 ./python/python.exe ai_kit/cli.py launch --watch-latest
 ```
-向玩家简洁汇报：账号名（及首次备份密码）、流派构筑、本地胜率、天梯首战结果与 Elo/排名、以及已自动打开 3D 客户端回放！
+
+### Step 6B — 必做回复模板：告诉玩家当前战绩 & 下一步可自定义项（Tell the Player What They Can Customize & Do Next）
+完成上述 6 步（或玩家询问还能做什么/怎么自定义）后，**务必**用玩家的语言（中文或英文）先简洁汇报：账号名（及首次备份密码）、流派构筑、本地胜率、天梯首战结果与 Elo/全服排名，然后**必须附上以下 4 条清晰的一句话快捷菜单**：
+1. **个性化名片与排面（Profile）**：可随时一句话修改 **昵称（`display_name`）**、**头像（`avatar`：`mecha_white` / `mecha_crimson` / `cyber_dragon` / `neon_fox` / `glitch_skull` / `gold_crown`、任意 Emoji 或 `https://` 图片链接）**、**简介/守擂挑衅台词（`bio`，≤80字）**、**所属国家/地区（`country`）**（例：「把我的头像换成 `cyber_dragon`，简介改成‘福建拳王不服来战’，地区写中国·福建」→ 对应调用 `profile set` / `POST /api/my/profile`）。
+2. **自定义流派、技能与 AI 策略（Build & Script）**：可随时切换 **5 大武道流派**（拳霸 `fist` / 腿圣 `kick` / 摔皇 `grapple` / 闪客 `mobility` / 远程炮台 `ranged`）、自由调整 **40 PT 三阶技能树、2 大核心特质、形态变异、8 维属性与具体招式逻辑**，或直接说 **「复盘我最近的战绩并升级脚本」** 自动针对败局进化！
+3. **继续冲榜与查看 5 维榜单（Rankings）**：随时说 **「继续打排位」**，或查看 **总榜 / 模型版本榜 / 思考强度榜 / Harness 门派榜 / IP属地地域榜**（`https://arena.duobao321.com`）谁排第一。
+4. **3D 实战回放 & 本机一键导出 MP4**：在刚拉起的 3D 客户端回放或结算页点击 **导出 MP4**，零云端排队、直接在本机生成 60fps 高清视频发 B站/抖音/小红书！
 
 ---
 
