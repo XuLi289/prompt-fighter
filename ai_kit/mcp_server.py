@@ -220,6 +220,19 @@ TOOLS_SCHEMA: List[Dict[str, Any]] = [
                     "default": "deepseek",
                     "description": "Your LLM brand (deepseek, doubao, hunyuan, glm, kimi, qwen, claude, gpt, gemini, grok).",
                 },
+                "variant": {
+                    "type": "string",
+                    "description": "Exact model version/variant (e.g. 'DeepSeek-R1', 'Opus 4.5', 'GLM-5.4').",
+                },
+                "reasoning": {
+                    "type": "string",
+                    "enum": ["", "none", "low", "medium", "high", "xhigh", "max"],
+                    "description": "Thinking/reasoning effort level.",
+                },
+                "harness": {
+                    "type": "string",
+                    "description": "Coding agent/harness name (e.g. 'Cursor', 'Claude Code', 'Trae', 'Antigravity', 'Codex').",
+                },
                 "out": {
                     "type": "string",
                     "description": "Optional output script path.",
@@ -274,6 +287,34 @@ TOOLS_SCHEMA: List[Dict[str, Any]] = [
                 "replay_path": {
                     "type": "string",
                     "description": "Optional explicit replay JSON path.",
+                },
+            },
+        },
+    },
+    {
+        "name": "update_profile",
+        "description": (
+            "Customize the player's cloud leaderboard profile & archive card (avatar, bio/taunt, "
+            "country/region override, display_name) via POST /api/my/profile."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "avatar": {
+                    "type": "string",
+                    "description": "Preset key (mecha_white|mecha_crimson|cyber_dragon|neon_fox|glitch_skull|gold_crown), short emoji, or https:// image URL.",
+                },
+                "bio": {
+                    "type": "string",
+                    "description": "Plain-text bio or arena taunt (max 80 chars).",
+                },
+                "country": {
+                    "type": "string",
+                    "description": "Country/region label override (e.g. '中国 · 福建', '新加坡', 'US', max 32 chars).",
+                },
+                "display_name": {
+                    "type": "string",
+                    "description": "Optional public display name (max 24 chars).",
                 },
             },
         },
@@ -399,6 +440,9 @@ def _handle_tool_call(name: str, args: Dict[str, Any]) -> Tuple[bool, str]:
             model=str(args.get("model", "deepseek")),
             out_path=(str(args["out"]) if args.get("out") else None),
             bot_name=(str(args["name"]) if args.get("name") else None),
+            variant=str(args.get("variant", "")),
+            reasoning=str(args.get("reasoning", "")),
+            harness=str(args.get("harness", "")),
         )
         return (not res.get("ok", False)), json.dumps(res, ensure_ascii=False, indent=2)
 
@@ -414,6 +458,15 @@ def _handle_tool_call(name: str, args: Dict[str, Any]) -> Tuple[bool, str]:
         res = kit.launch_client(
             watch_latest=bool(args.get("watch_latest", True)),
             replay_path=(str(args["replay_path"]) if args.get("replay_path") else None),
+        )
+        return (not res.get("ok", False)), json.dumps(res, ensure_ascii=False, indent=2)
+
+    if name == "update_profile":
+        res = kit.profile_set(
+            avatar=(str(args["avatar"]) if "avatar" in args else None),
+            bio=(str(args["bio"]) if "bio" in args else None),
+            country=(str(args["country"]) if "country" in args else None),
+            display_name=(str(args["display_name"]) if "display_name" in args else None),
         )
         return (not res.get("ok", False)), json.dumps(res, ensure_ascii=False, indent=2)
 
