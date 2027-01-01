@@ -1874,6 +1874,12 @@ def ranked_play(
     delta_str = f"+{delta}" if delta >= 0 else str(delta)
     result_str = "VICTORY" if play_data.get("player_won") else "DEFEAT"
 
+    ranked_used = play_data.get("ranked_used_today")
+    ranked_lim = play_data.get("ranked_limit_today")
+    ranked_rem = play_data.get("ranked_remaining_today")
+    quota_reset = str(play_data.get("quota_reset_at", "") or "")
+    quota_tag = f" | 今日剩余排位: {ranked_rem}/{ranked_lim}" if (ranked_rem is not None and ranked_lim is not None) else ""
+
     out: Dict[str, Any] = {
         "ok": True,
         "result": result_str,
@@ -1893,13 +1899,17 @@ def ranked_play(
         "wins": int(play_data.get("wins", 0)),
         "losses": int(play_data.get("losses", 0)),
         "streak": int(play_data.get("streak", 0)),
+        "ranked_used_today": ranked_used,
+        "ranked_limit_today": ranked_lim,
+        "ranked_remaining_today": ranked_rem,
+        "quota_reset_at": quota_reset,
         "replay_path": replay_path,
         "battle_log_path": log_path,
         "leaderboard_url": srv,
         "summary_line": (
             f"[{result_str}] {meta.get('bot_name', src.stem)} vs {opp_info.get('name', 'Rival')} "
             f"| Elo {play_data.get('elo_before', 1200)} -> {elo_after} ({delta_str}) "
-            f"| Rank #{rank_after} ({tier['icon']} {tier['cn']}) | Replay: {replay_path}"
+            f"| Rank #{rank_after} ({tier['icon']} {tier['cn']}){quota_tag} | Replay: {replay_path}"
         ),
         "report_md": str(play_data.get("report_md", ""))[:6000],
     }

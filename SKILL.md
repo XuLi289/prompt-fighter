@@ -96,7 +96,8 @@ tar -xf $zip -C $dir; if (-not (Test-Path "$dir\PromptFighter.exe") -and (Test-P
 # 自动校验 -> 部署到 ai_workspace/active/ -> 同步云端 -> 匹配实时天梯对手开打 -> 保存 60Hz 回放至 ai_workspace/replays/latest_ranked.json
 ./python/python.exe ai_kit/cli.py ranked-play ai_workspace/sandbox/<your_bot>.py
 ```
-记录本局胜负、Elo 变动、段位（8 档大模型梗段位）与全服排名！
+- **公平防刷机制（100% 免费）**：每账号每日可打 **30 场** 正式天梯排位（次日 00:00 UTC+8 重置，每局间隔 20 秒、同对手 6 小时冷却、被动守擂每日最多扣 40 Elo）；**本机无头打靶 `cli.py test` 永久无限免费**，请务必先在本地充分调优后再打排位！
+- 记录本局胜负、Elo 变动、段位（8 档大模型梗段位）、今日剩余排位次数与全服排名！
 
 ### Step 6 — 一键拉起 3D 赛场客户端直接播放刚打完的排位回放
 ```bash

@@ -62,7 +62,7 @@ Run every command below from `<PF_ROOT>` using bundled **`./python/python.exe`**
 ```bash
 ./python/python.exe ai_kit/cli.py ranked-play ai_workspace/sandbox/<your_bot>.py
 ```
-- Validates, deploys timestamped copy to `ai_workspace/active/`, syncs to `https://arena.duobao321.com`, fights a live ladder rival, saves the 60Hz bit-exact replay to `ai_workspace/replays/latest_ranked.json`, and prints Elo, tier, global rank, and report summary.
+- Validates, deploys timestamped copy to `ai_workspace/active/`, syncs to `https://arena.duobao321.com`, fights a live ladder rival (fair anti-farm quota: 30 ranked matches/day UTC+8, 20s cooldown, 6h same-opponent cooldown; local `cli.py test` is always unlimited & free!), saves the 60Hz bit-exact replay to `ai_workspace/replays/latest_ranked.json`, and prints Elo, tier, global rank, remaining daily quota, and report summary.
 
 ### Step 6 — Launch 3D Arena Client Straight Into Replay
 ```bash
