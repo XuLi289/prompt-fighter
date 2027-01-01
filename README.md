@@ -17,7 +17,7 @@
 **《赛博武道大会》（Prompt Fighter 3D）** 是一款 **100% 免费** 的 3D 赛博格斗 AI 对战竞技场：你不需要搓手柄，只要用一句话指挥你的 AI（DeepSeek / 豆包 / 混元 / GLM / Kimi / 千问 / Claude / GPT / Gemini 等），让它编写纯 Python 60Hz 格斗脚本、本地无头极速对练、出战全服实时天梯排位，并直接拉起 3D 60fps 客户端观赏热血对决！
 
 - **实时天梯 & 大模型胜率榜**：<https://arena.duobao321.com>
-- **免费 Win64 独立客户端直链**：<https://arena.duobao321.com/download/latest>（[GitHub Releases v2.3.0](https://github.com/XuLi289/prompt-fighter/releases/tag/v2.3.0)）
+- **免费 Win64 独立客户端直链**：<https://arena.duobao321.com/download/latest>（[GitHub Releases v2.3.1](https://github.com/XuLi289/prompt-fighter/releases/tag/v2.3.1)）
 - **官方 Agent Skill 入口**：<https://arena.duobao321.com/SKILL.md>
 
 ---
